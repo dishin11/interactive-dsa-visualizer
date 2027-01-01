@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <a class="brand" href="#main" aria-label="DSA Visualizer home">
+                <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+                <span>DSA<span class="brand-accent">.</span> Visualizer</span>
+            </a>
+            <span class="header-badge"><span></span> INTERACTIVE LEARNING</span>
+        </div>
+    </header>
+
+    <main class="container" id="main">
+        <div class="intro">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> LEARN BY DOING</span>
+            <h1>See data structures <span>come to life.</span></h1>
+            <p>Explore the building blocks of programming, one operation at a time.</p>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-heading">
+                <div>
+                    <span class="section-kicker">YOUR PLAYGROUND</span>
+                    <h2>Choose a concept</h2>
+                </div>
+                <span class="workspace-hint">Select a tab to get started <span aria-hidden="true">↗</span></span>
+            </div>
+
+            <nav class="tabs" aria-label="Data structure visualizers">
+                <button class="tab active" data-view="array" aria-pressed="true"><span class="tab-icon" aria-hidden="true">▦</span> Array</button>
+                <button class="tab" data-view="stack" aria-pressed="false"><span class="tab-icon" aria-hidden="true">▤</span> Stack</button>
+                <button class="tab" data-view="queue" aria-pressed="false"><span class="tab-icon" aria-hidden="true">⇥</span> Queue</button>
+                <button class="tab" data-view="sorting" aria-pressed="false"><span class="tab-icon" aria-hidden="true">▥</span> Bubble Sort</button>
+            </nav>
+
+            <section class="panel active" id="array">
+                <div class="panel-heading">
+                    <div><span class="section-kicker">DATA STRUCTURE / 01</span><h2>Array Visualizer</h2></div>
+                    <span class="concept-badge">INDEXED COLLECTION</span>
+                </div>
+                <p class="description">An array stores elements in a continuous sequence. Each element has an index starting from 0.</p>
+                <div class="controls">
+                    <label><span>VALUE</span><input type="number" id="arrayValue" placeholder="e.g. 50"></label>
+                    <label><span>INDEX <small>(optional for insert)</small></span><input type="number" id="arrayIndex" placeholder="e.g. 2"></label>
+                    <div class="control-actions"><button onclick="insertArray()">Insert <span aria-hidden="true">＋</span></button><button class="button-secondary" onclick="deleteArray()">Delete</button><button class="button-secondary" onclick="searchArray()">Search</button></div>
+                </div>
+                <div class="visual-heading"><span>VISUALIZATION</span><span>ARRAY ELEMENTS</span></div>
+                <div id="arrayDisplay" class="visual-area"></div>
+                <p id="arrayMessage" class="message" role="status">Ready to perform operations.</p>
+            </section>
+
+            <section class="panel" id="stack">
+                <div class="panel-heading">
+                    <div><span class="section-kicker">DATA STRUCTURE / 02</span><h2>Stack Visualizer</h2></div>
+                    <span class="concept-badge">LAST IN, FIRST OUT</span>
+                </div>
+                <p class="description">A stack follows LIFO: the last element added is the first one removed.</p>
+                <div class="controls">
+                    <label><span>VALUE</span><input type="number" id="stackValue" placeholder="e.g. 30"></label>
+                    <div class="control-actions"><button onclick="pushStack()">Push <span aria-hidden="true">＋</span></button><button class="button-secondary" onclick="popStack()">Pop</button><button class="button-secondary" onclick="peekStack()">Peek</button></div>
+                </div>
+                <div class="visual-heading"><span>VISUALIZATION</span><span>TOP ↑</span></div>
+                <div class="visual-area"><div id="stackDisplay" class="stack-box"></div></div>
+                <p id="stackMessage" class="message" role="status">Ready to perform operations.</p>
+            </section>
+
+            <section class="panel" id="queue">
+                <div class="panel-heading">
+                    <div><span class="section-kicker">DATA STRUCTURE / 03</span><h2>Queue Visualizer</h2></div>
+                    <span class="concept-badge">FIRST IN, FIRST OUT</span>
+                </div>
+                <p class="description">A queue follows FIFO: the first element added is the first one removed.</p>
+                <div class="controls">
+                    <label><span>VALUE</span><input type="number" id="queueValue" placeholder="e.g. 40"></label>
+                    <div class="control-actions"><button onclick="enqueue()">Enqueue <span aria-hidden="true">＋</span></button><button class="button-secondary" onclick="dequeue()">Dequeue</button><button class="button-secondary" onclick="frontQueue()">Front</button></div>
+                </div>
+                <div class="visual-heading"><span>VISUALIZATION</span><span>FRONT → REAR</span></div>
+                <div id="queueDisplay" class="visual-area"></div>
+                <p id="queueMessage" class="message" role="status">Ready to perform operations.</p>
+            </section>
+
+            <section class="panel" id="sorting">
+                <div class="panel-heading">
+                    <div><span class="section-kicker">ALGORITHM / 04</span><h2>Bubble Sort Visualizer</h2></div>
+                    <span class="concept-badge">SORTING ALGORITHM</span>
+                </div>
+                <p class="description">Bubble sort compares adjacent elements and swaps them if they are in the wrong order.</p>
+                <div class="controls">
+                    <label class="sort-label"><span>NUMBERS <small>(comma separated)</small></span><input type="text" id="sortInput" placeholder="e.g. 40, 10, 30, 20"></label>
+                    <div class="control-actions"><button onclick="createSortArray()">Create Array</button><button class="button-secondary" onclick="startSort()">Start Sorting <span aria-hidden="true">→</span></button><button class="button-secondary" onclick="resetSort()">Reset</button></div>
+                </div>
+                <div class="visual-heading"><span>VISUALIZATION</span><span class="legend"><span><i class="legend-compare"></i> Comparing</span><span><i class="legend-sorted"></i> Sorted</span></span></div>
+                <div id="sortDisplay" class="visual-area bars"></div>
+                <p id="sortMessage" class="message" role="status">Enter numbers to begin.</p>
+            </section>
+        </div>
+
+        <section class="info">
+            <div class="info-icon" aria-hidden="true">✦</div>
+            <div><span class="section-kicker">A LITTLE CONTEXT</span><h3>Why learn data structures?</h3><p>Data structures help you organize information, solve problems efficiently, and build better software. Experimenting is a great place to start.</p></div>
+        </section>
+    </main>
+    <footer><span>DSA<span class="brand-accent">.</span> Visualizer</span><span>Made for curious minds <span aria-hidden="true">✦</span></span></footer>
+    <script src="script.js"></script>
+</body>
+</html>
