@@ -1,72 +1,100 @@
-# DSA Visualizer
+# AlgoVista – Interactive DSA Visualizer
 
-An interactive, browser-based playground for exploring data structures and bubble sort. Experiment with operations and see how values move, change, and get organized.
+**Understand Algorithms. Visualize Every Step.**
+
+AlgoVista is an interactive web-based learning platform designed to help students understand Data Structures and Algorithms (DSA) through visual demonstrations.
+
+It allows learners to perform operations on different data structures and observe how they work in real time, making complex programming concepts easier to understand.
 
 ## Features
 
-- Interactive visualizers for arrays, stacks, queues, and bubble sort.
-- Sample values are ready to explore in each visualizer.
-- Feedback messages explain the result of each operation.
-- Animated comparisons and swaps make bubble sort easier to follow.
-- Responsive layout for desktop and mobile screens.
-- Built with vanilla HTML, CSS, and JavaScript; no external packages are required.
+### 1. Array Visualizer
+- Insert elements at specific indexes.
+- Delete elements using their indexes.
+- Search for elements.
+- View elements along with their indexes.
+- Reset the array.
 
-## Visualizers
+### 2. Stack Visualizer
+- Push elements onto the stack.
+- Pop elements from the stack.
+- View the top element using Peek.
+- Understand the LIFO (Last In, First Out) principle.
 
-### Array
+### 3. Queue Visualizer
+- Add elements using Enqueue.
+- Remove elements using Dequeue.
+- View the front element.
+- Understand the FIFO (First In, First Out) principle.
 
-An array stores values in an indexed sequence. Indices start at **0**.
+### 4. Bubble Sort Visualizer
+- Enter a custom array of numbers.
+- Watch adjacent elements being compared.
+- Visualize element swapping.
+- See the final sorted array.
+- Track the number of comparisons and swaps.
 
-- **Insert:** Enter a value and optionally an index. Leave the index empty to append the value.
-- **Delete:** Enter the index of the value to remove.
-- **Search:** Enter a value to find its first matching index.
+## Technologies Used
 
-Starting values: `10, 20, 30, 40`.
+- **HTML5** – Structure of the application.
+- **CSS3** – Styling, responsive layout and visual design.
+- **JavaScript** – Data structure operations and interactive functionality.
+- **DOM Manipulation** – Dynamically updating visual elements.
 
-### Stack
+## Project Structure
 
-A stack follows **last in, first out (LIFO)**: the most recently added value is removed first.
+```text
+algovista-dsa-visualizer/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
 
-- **Push:** Add a value to the top.
-- **Pop:** Remove the top value.
-- **Peek:** Inspect the top value without removing it.
+## How to Run
 
-Starting values: `10, 20`, with `20` at the top.
+1. Clone the repository:
 
-### Queue
+```bash
+git clone https://github.com/dishin11/algovista-dsa-visualizer.git
+```
 
-A queue follows **first in, first out (FIFO)**: the earliest value added is removed first.
+2. Open the project folder.
+3. Open `index.html` in your web browser.
+4. Select a visualizer from the navigation menu.
+5. Start experimenting with the available operations.
 
-- **Enqueue:** Add a value to the rear.
-- **Dequeue:** Remove the value at the front.
-- **Front:** Inspect the front value without removing it.
+No additional installations or external dependencies are required.
 
-Starting values: `10, 20, 30`, with `10` at the front.
+## Learning Outcomes
 
-### Bubble Sort
+This project provides practical understanding of:
 
-Bubble sort compares adjacent values and swaps them when they are out of order. The visualization highlights comparisons and marks sorted values.
+- Array operations and indexing.
+- Stack operations and the LIFO principle.
+- Queue operations and the FIFO principle.
+- Bubble Sort algorithm.
+- JavaScript arrays, functions and events.
+- DOM manipulation and dynamic rendering.
+- Building interactive web applications.
 
-1. Enter up to 15 comma-separated numbers, such as `40, 10, 30, 20`.
-2. Select **Create Array**, then **Start Sorting**.
-3. Watch the comparisons and swaps; the final message reports their totals.
-4. Select **Reset** to stop an active sort and restore the sample array.
+## Future Enhancements
 
-You can also sort the starting sample without creating a new array. This implementation skips the already-sorted tail; its best-case time complexity is O(n) and its worst-case time complexity is O(n²).
+- Linked List Visualizer.
+- Binary Search Tree Visualizer.
+- Linear Search and Binary Search.
+- More sorting algorithms.
+- Step-by-step execution controls.
+- Algorithm time and space complexity comparisons.
+- Improved animations and learning explanations.
 
-## Project structure
+## Author
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | Page structure and visualizer controls |
-| `styles.css` | Layout, responsive styling, and visual states |
-| `script.js` | Data structure operations, rendering, and sorting animation |
-| `README.md` | Project documentation |
+**Dishin Dharsandia**
 
-## Technology
+GitHub: [@dishin11](https://github.com/dishin11)
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
+---
 
-The visualizer runs in the browser and does not require a backend or package installation.
+*Built with curiosity and JavaScript to make learning Data Structures and Algorithms more interactive.*
