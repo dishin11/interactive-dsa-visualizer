@@ -1,113 +1,371 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DSA Visualizer</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>AlgoVista | DSA Visualizer</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="header">
-        <div class="header-inner">
-            <a class="brand" href="#main" aria-label="DSA Visualizer home">
-                <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
-                <span>DSA<span class="brand-accent">.</span> Visualizer</span>
-            </a>
-            <span class="header-badge"><span></span> INTERACTIVE LEARNING</span>
-        </div>
-    </header>
 
-    <main class="container" id="main">
-        <div class="intro">
-            <span class="eyebrow"><span class="eyebrow-dot"></span> LEARN BY DOING</span>
-            <h1>See data structures <span>come to life.</span></h1>
-            <p>Explore the building blocks of programming, one operation at a time.</p>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">A</div>
+            <div>
+                <h2>AlgoVista</h2>
+                <small>DSA Learning Studio</small>
+            </div>
         </div>
 
-        <div class="workspace">
-            <div class="workspace-heading">
+        <p class="nav-heading">LEARN</p>
+
+        <button class="nav-btn active" data-view="dashboard">
+            <span>⌂</span> Overview
+        </button>
+
+        <button class="nav-btn" data-view="array">
+            <span>▦</span> Arrays
+        </button>
+
+        <button class="nav-btn" data-view="stack">
+            <span>▤</span> Stack
+        </button>
+
+        <button class="nav-btn" data-view="queue">
+            <span>⇄</span> Queue
+        </button>
+
+        <button class="nav-btn" data-view="sorting">
+            <span>↕</span> Bubble Sort
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="learning-card">
+                <span class="learning-icon">✦</span>
+                <h3>Keep learning!</h3>
+                <p>Understand concepts by trying them yourself.</p>
+            </div>
+            <small>ALGORITHM LEARNING PLATFORM</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR LEARNING SPACE</p>
+                <h1 id="pageTitle">Welcome to AlgoVista</h1>
+            </div>
+            <div class="top-badge">● Interactive Mode</div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="view active" id="dashboard">
+
+            <div class="hero">
                 <div>
-                    <span class="section-kicker">YOUR PLAYGROUND</span>
-                    <h2>Choose a concept</h2>
+                    <span class="hero-label">LEARN • EXPLORE • UNDERSTAND</span>
+                    <h2>Make Data Structures<br>easy to understand.</h2>
+                    <p>
+                        Explore how algorithms work through interactive
+                        visualizations. Learn by doing, one step at a time.
+                    </p>
+                    <button class="primary-btn" onclick="openView('array')">
+                        Start Exploring →
+                    </button>
                 </div>
-                <span class="workspace-hint">Select a tab to get started <span aria-hidden="true">↗</span></span>
+                <div class="hero-art">
+                    <div class="art-box">[ 10, 20, 30 ]</div>
+                    <div class="art-arrow">↓</div>
+                    <div class="art-box purple">Algorithms</div>
+                    <div class="art-arrow">↓</div>
+                    <div class="art-box">Understand DSA</div>
+                </div>
             </div>
 
-            <nav class="tabs" aria-label="Data structure visualizers">
-                <button class="tab active" data-view="array" aria-pressed="true"><span class="tab-icon" aria-hidden="true">▦</span> Array</button>
-                <button class="tab" data-view="stack" aria-pressed="false"><span class="tab-icon" aria-hidden="true">▤</span> Stack</button>
-                <button class="tab" data-view="queue" aria-pressed="false"><span class="tab-icon" aria-hidden="true">⇥</span> Queue</button>
-                <button class="tab" data-view="sorting" aria-pressed="false"><span class="tab-icon" aria-hidden="true">▥</span> Bubble Sort</button>
-            </nav>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EXPLORE MODULES</p>
+                    <h2>Choose a data structure</h2>
+                </div>
+                <span class="module-count">04 MODULES</span>
+            </div>
 
-            <section class="panel active" id="array">
-                <div class="panel-heading">
-                    <div><span class="section-kicker">DATA STRUCTURE / 01</span><h2>Array Visualizer</h2></div>
-                    <span class="concept-badge">INDEXED COLLECTION</span>
-                </div>
-                <p class="description">An array stores elements in a continuous sequence. Each element has an index starting from 0.</p>
-                <div class="controls">
-                    <label><span>VALUE</span><input type="number" id="arrayValue" placeholder="e.g. 50"></label>
-                    <label><span>INDEX <small>(optional for insert)</small></span><input type="number" id="arrayIndex" placeholder="e.g. 2"></label>
-                    <div class="control-actions"><button onclick="insertArray()">Insert <span aria-hidden="true">＋</span></button><button class="button-secondary" onclick="deleteArray()">Delete</button><button class="button-secondary" onclick="searchArray()">Search</button></div>
-                </div>
-                <div class="visual-heading"><span>VISUALIZATION</span><span>ARRAY ELEMENTS</span></div>
-                <div id="arrayDisplay" class="visual-area"></div>
-                <p id="arrayMessage" class="message" role="status">Ready to perform operations.</p>
-            </section>
+            <div class="module-grid">
 
-            <section class="panel" id="stack">
-                <div class="panel-heading">
-                    <div><span class="section-kicker">DATA STRUCTURE / 02</span><h2>Stack Visualizer</h2></div>
-                    <span class="concept-badge">LAST IN, FIRST OUT</span>
+                <div class="module-card" onclick="openView('array')">
+                    <div class="module-icon blue">▦</div>
+                    <span class="module-tag">LINEAR STRUCTURE</span>
+                    <h3>Array Visualizer</h3>
+                    <p>Explore insertion, deletion and searching in arrays.</p>
+                    <span class="card-link">Explore module →</span>
                 </div>
-                <p class="description">A stack follows LIFO: the last element added is the first one removed.</p>
-                <div class="controls">
-                    <label><span>VALUE</span><input type="number" id="stackValue" placeholder="e.g. 30"></label>
-                    <div class="control-actions"><button onclick="pushStack()">Push <span aria-hidden="true">＋</span></button><button class="button-secondary" onclick="popStack()">Pop</button><button class="button-secondary" onclick="peekStack()">Peek</button></div>
-                </div>
-                <div class="visual-heading"><span>VISUALIZATION</span><span>TOP ↑</span></div>
-                <div class="visual-area"><div id="stackDisplay" class="stack-box"></div></div>
-                <p id="stackMessage" class="message" role="status">Ready to perform operations.</p>
-            </section>
 
-            <section class="panel" id="queue">
-                <div class="panel-heading">
-                    <div><span class="section-kicker">DATA STRUCTURE / 03</span><h2>Queue Visualizer</h2></div>
-                    <span class="concept-badge">FIRST IN, FIRST OUT</span>
+                <div class="module-card" onclick="openView('stack')">
+                    <div class="module-icon purple">▤</div>
+                    <span class="module-tag">LINEAR STRUCTURE</span>
+                    <h3>Stack Visualizer</h3>
+                    <p>Understand Push, Pop and Peek operations.</p>
+                    <span class="card-link">Explore module →</span>
                 </div>
-                <p class="description">A queue follows FIFO: the first element added is the first one removed.</p>
-                <div class="controls">
-                    <label><span>VALUE</span><input type="number" id="queueValue" placeholder="e.g. 40"></label>
-                    <div class="control-actions"><button onclick="enqueue()">Enqueue <span aria-hidden="true">＋</span></button><button class="button-secondary" onclick="dequeue()">Dequeue</button><button class="button-secondary" onclick="frontQueue()">Front</button></div>
-                </div>
-                <div class="visual-heading"><span>VISUALIZATION</span><span>FRONT → REAR</span></div>
-                <div id="queueDisplay" class="visual-area"></div>
-                <p id="queueMessage" class="message" role="status">Ready to perform operations.</p>
-            </section>
 
-            <section class="panel" id="sorting">
-                <div class="panel-heading">
-                    <div><span class="section-kicker">ALGORITHM / 04</span><h2>Bubble Sort Visualizer</h2></div>
-                    <span class="concept-badge">SORTING ALGORITHM</span>
+                <div class="module-card" onclick="openView('queue')">
+                    <div class="module-icon green">⇄</div>
+                    <span class="module-tag">LINEAR STRUCTURE</span>
+                    <h3>Queue Visualizer</h3>
+                    <p>Learn how Enqueue and Dequeue work.</p>
+                    <span class="card-link">Explore module →</span>
                 </div>
-                <p class="description">Bubble sort compares adjacent elements and swaps them if they are in the wrong order.</p>
-                <div class="controls">
-                    <label class="sort-label"><span>NUMBERS <small>(comma separated)</small></span><input type="text" id="sortInput" placeholder="e.g. 40, 10, 30, 20"></label>
-                    <div class="control-actions"><button onclick="createSortArray()">Create Array</button><button class="button-secondary" onclick="startSort()">Start Sorting <span aria-hidden="true">→</span></button><button class="button-secondary" onclick="resetSort()">Reset</button></div>
-                </div>
-                <div class="visual-heading"><span>VISUALIZATION</span><span class="legend"><span><i class="legend-compare"></i> Comparing</span><span><i class="legend-sorted"></i> Sorted</span></span></div>
-                <div id="sortDisplay" class="visual-area bars"></div>
-                <p id="sortMessage" class="message" role="status">Enter numbers to begin.</p>
-            </section>
-        </div>
 
-        <section class="info">
-            <div class="info-icon" aria-hidden="true">✦</div>
-            <div><span class="section-kicker">A LITTLE CONTEXT</span><h3>Why learn data structures?</h3><p>Data structures help you organize information, solve problems efficiently, and build better software. Experimenting is a great place to start.</p></div>
+                <div class="module-card" onclick="openView('sorting')">
+                    <div class="module-icon orange">↕</div>
+                    <span class="module-tag">SORTING ALGORITHM</span>
+                    <h3>Bubble Sort</h3>
+                    <p>Watch elements compare and swap step by step.</p>
+                    <span class="card-link">Explore module →</span>
+                </div>
+
+            </div>
         </section>
+
+        <!-- ARRAY -->
+        <section class="view" id="array">
+            <div class="page-intro">
+                <span class="module-tag">MODULE 01</span>
+                <h2>Array Visualizer</h2>
+                <p>Insert, delete and search elements in an array.</p>
+            </div>
+
+            <div class="workspace">
+                <div class="workspace-main">
+                    <div class="card">
+                        <h3>Array Operations</h3>
+                        <div class="input-row">
+                            <input type="number" id="arrayValue" placeholder="Enter value">
+                            <input type="number" id="arrayIndex" placeholder="Index (optional)">
+                        </div>
+                        <div class="button-row">
+                            <button class="primary-btn" onclick="insertArray()">Insert</button>
+                            <button class="secondary-btn" onclick="deleteArray()">Delete</button>
+                            <button class="secondary-btn" onclick="searchArray()">Search</button>
+                            <button class="reset-btn" onclick="resetArray()">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-heading">
+                            <h3>Array Representation</h3>
+                            <span class="live-label">● LIVE VIEW</span>
+                        </div>
+                        <div id="arrayDisplay" class="visual-area"></div>
+                        <p id="arrayMessage" class="message">Ready to explore arrays.</p>
+                    </div>
+                </div>
+
+                <div class="card concept-card">
+                    <span class="concept-icon">▦</span>
+                    <h3>What is an Array?</h3>
+                    <p>An array stores multiple elements in an ordered sequence. Each element can be accessed using its index.</p>
+                    <div class="concept-rule">
+                        <strong>Index starts at 0</strong>
+                        <p>The first element is at index 0.</p>
+                    </div>
+                    <div class="concept-rule">
+                        <strong>Common operations</strong>
+                        <p>Access, insertion, deletion and searching.</p>
+                    </div>
+                    <div class="complexity">
+                        <span>Access</span><strong>O(1)</strong>
+                        <span>Search</span><strong>O(n)</strong>
+                        <span>Insert/Delete</span><strong>O(n)</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STACK -->
+        <section class="view" id="stack">
+            <div class="page-intro">
+                <span class="module-tag">MODULE 02</span>
+                <h2>Stack Visualizer</h2>
+                <p>Explore the Last In, First Out principle.</p>
+            </div>
+
+            <div class="workspace">
+                <div class="workspace-main">
+                    <div class="card">
+                        <h3>Stack Operations</h3>
+                        <div class="input-row">
+                            <input type="number" id="stackValue" placeholder="Enter value">
+                        </div>
+                        <div class="button-row">
+                            <button class="primary-btn" onclick="pushStack()">Push</button>
+                            <button class="secondary-btn" onclick="popStack()">Pop</button>
+                            <button class="secondary-btn" onclick="peekStack()">Peek</button>
+                            <button class="reset-btn" onclick="resetStack()">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-heading">
+                            <h3>Stack Representation</h3>
+                            <span class="live-label">● LIVE VIEW</span>
+                        </div>
+                        <div class="stack-stage">
+                            <span class="top-label">TOP ↓</span>
+                            <div id="stackDisplay" class="stack-box"></div>
+                        </div>
+                        <p id="stackMessage" class="message">Ready to explore stacks.</p>
+                    </div>
+                </div>
+
+                <div class="card concept-card">
+                    <span class="concept-icon purple-text">▤</span>
+                    <h3>What is a Stack?</h3>
+                    <p>A stack is a linear data structure where insertion and deletion happen at the same end, called the top.</p>
+                    <div class="concept-rule">
+                        <strong>LIFO Principle</strong>
+                        <p>Last In, First Out.</p>
+                    </div>
+                    <div class="concept-rule">
+                        <strong>Push</strong>
+                        <p>Add an element to the top.</p>
+                    </div>
+                    <div class="concept-rule">
+                        <strong>Pop</strong>
+                        <p>Remove the top element.</p>
+                    </div>
+                    <div class="complexity">
+                        <span>Push</span><strong>O(1)</strong>
+                        <span>Pop</span><strong>O(1)</strong>
+                        <span>Peek</span><strong>O(1)</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUEUE -->
+        <section class="view" id="queue">
+            <div class="page-intro">
+                <span class="module-tag">MODULE 03</span>
+                <h2>Queue Visualizer</h2>
+                <p>Explore the First In, First Out principle.</p>
+            </div>
+
+            <div class="workspace">
+                <div class="workspace-main">
+                    <div class="card">
+                        <h3>Queue Operations</h3>
+                        <div class="input-row">
+                            <input type="number" id="queueValue" placeholder="Enter value">
+                        </div>
+                        <div class="button-row">
+                            <button class="primary-btn" onclick="enqueue()">Enqueue</button>
+                            <button class="secondary-btn" onclick="dequeue()">Dequeue</button>
+                            <button class="secondary-btn" onclick="frontQueue()">Front</button>
+                            <button class="reset-btn" onclick="resetQueue()">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-heading">
+                            <h3>Queue Representation</h3>
+                            <span class="live-label">● LIVE VIEW</span>
+                        </div>
+                        <div class="queue-labels">
+                            <span>FRONT</span>
+                            <span>REAR</span>
+                        </div>
+                        <div id="queueDisplay" class="queue-stage"></div>
+                        <p id="queueMessage" class="message">Ready to explore queues.</p>
+                    </div>
+                </div>
+
+                <div class="card concept-card">
+                    <span class="concept-icon green-text">⇄</span>
+                    <h3>What is a Queue?</h3>
+                    <p>A queue is a linear data structure where elements are added at the rear and removed from the front.</p>
+                    <div class="concept-rule">
+                        <strong>FIFO Principle</strong>
+                        <p>First In, First Out.</p>
+                    </div>
+                    <div class="concept-rule">
+                        <strong>Enqueue</strong>
+                        <p>Add an element at the rear.</p>
+                    </div>
+                    <div class="concept-rule">
+                        <strong>Dequeue</strong>
+                        <p>Remove an element from the front.</p>
+                    </div>
+                    <div class="complexity">
+                        <span>Enqueue</span><strong>O(1)*</strong>
+                        <span>Dequeue</span><strong>O(n)*</strong>
+                        <span>Front</span><strong>O(1)</strong>
+                    </div>
+                    <small>*This demo uses a JavaScript array. A proper circular queue can achieve O(1) dequeue.</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- SORTING -->
+        <section class="view" id="sorting">
+            <div class="page-intro">
+                <span class="module-tag">MODULE 04</span>
+                <h2>Bubble Sort Visualizer</h2>
+                <p>See how adjacent elements are compared and swapped.</p>
+            </div>
+
+            <div class="card">
+                <h3>Sorting Controls</h3>
+                <div class="input-row">
+                    <input type="text" id="sortInput" placeholder="Example: 40, 10, 30, 20">
+                </div>
+                <div class="button-row">
+                    <button class="primary-btn" onclick="createSortArray()">Create Array</button>
+                    <button class="secondary-btn" id="sortButton" onclick="startSort()">Start Sorting</button>
+                    <button class="reset-btn" onclick="resetSort()">Reset</button>
+                </div>
+            </div>
+
+            <div class="card sort-card">
+                <div class="card-heading">
+                    <h3>Sorting Visualization</h3>
+                    <span class="live-label">● LIVE VIEW</span>
+                </div>
+                <div id="sortDisplay" class="sort-stage"></div>
+                <div class="legend">
+                    <span><i class="dot blue-dot"></i> Unsorted</span>
+                    <span><i class="dot orange-dot"></i> Comparing</span>
+                    <span><i class="dot green-dot"></i> Sorted</span>
+                </div>
+                <p id="sortMessage" class="message">Enter numbers to begin.</p>
+            </div>
+
+            <div class="card algorithm-card">
+                <h3>How Bubble Sort Works</h3>
+                <div class="algorithm-steps">
+                    <div><b>01</b><span>Compare two adjacent elements.</span></div>
+                    <div><b>02</b><span>Swap them if the first is larger.</span></div>
+                    <div><b>03</b><span>Repeat until the array is sorted.</span></div>
+                </div>
+                <div class="complexity">
+                    <span>Best Case</span><strong>O(n)</strong>
+                    <span>Average Case</span><strong>O(n²)</strong>
+                    <span>Worst Case</span><strong>O(n²)</strong>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>AlgoVista</span> · Learn DSA visually, one operation at a time.
+        </footer>
+
     </main>
-    <footer><span>DSA<span class="brand-accent">.</span> Visualizer</span><span>Made for curious minds <span aria-hidden="true">✦</span></span></footer>
-    <script src="script.js"></script>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
