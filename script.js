@@ -1,120 +1,494 @@
-@import url('data:text/css,');
 
-:root {
-    color-scheme: light;
-    --ink: #202342;
-    --muted: #7c829a;
-    --purple: #6b55dd;
-    --purple-dark: #5541c5;
-    --border: #ececf4;
+// ==========================================
+// ALGOVISTA - INTERACTIVE DSA VISUALIZER
+// ==========================================
+
+
+// 1. NAVIGATION
+
+const navButtons = document.querySelectorAll(".nav-btn");
+const views = document.querySelectorAll(".view");
+
+const pageTitles = {
+    dashboard: "Welcome to AlgoVista",
+    array: "Array Visualizer",
+    stack: "Stack Visualizer",
+    queue: "Queue Visualizer",
+    sorting: "Bubble Sort Visualizer"
+};
+
+function openView(viewName) {
+    views.forEach(view => view.classList.remove("active"));
+    navButtons.forEach(button => button.classList.remove("active"));
+
+    document.getElementById(viewName).classList.add("active");
+
+    navButtons.forEach(button => {
+        if (button.dataset.view === viewName) {
+            button.classList.add("active");
+        }
+    });
+
+    document.getElementById("pageTitle").textContent =
+        pageTitles[viewName];
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-    margin: 0;
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: #f8f8fc;
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
+navButtons.forEach(button => {
+    button.addEventListener("click", function() {
+        openView(this.dataset.view);
+    });
+});
+
+
+// 2. ARRAY VISUALIZER
+
+let array = [10, 20, 30, 40];
+
+function displayArray() {
+    const display = document.getElementById("arrayDisplay");
+    display.innerHTML = "";
+
+    if (array.length === 0) {
+        display.textContent = "Your array is empty.";
+        return;
+    }
+
+    array.forEach((value, index) => {
+        const item = document.createElement("div");
+        item.className = "array-item";
+
+        const box = document.createElement("div");
+        box.className = "array-box";
+        box.textContent = value;
+
+        const label = document.createElement("div");
+        label.className = "index";
+        label.textContent = "Index " + index;
+
+        item.appendChild(box);
+        item.appendChild(label);
+        display.appendChild(item);
+    });
 }
-button, input { font: inherit; }
-button { cursor: pointer; }
-button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #b9acff; outline-offset: 3px; }
 
-.header { background: #fff; border-bottom: 1px solid #ededf4; }
-.header-inner { max-width: 1120px; margin: auto; min-height: 72px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); font-size: 16px; font-weight: 800; letter-spacing: -.5px; }
-.brand-icon { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; background: var(--purple); color: white; font-size: 13px; letter-spacing: -1px; box-shadow: 0 5px 12px #6b55dd36; }
-.brand-accent { color: var(--purple); }
-.header-badge { display: flex; align-items: center; gap: 8px; color: #8a8da3; font-size: 10px; font-weight: 800; letter-spacing: 1.1px; }
-.header-badge span, .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #54c69d; }
+function insertArray() {
+    const valueInput = document.getElementById("arrayValue");
+    const indexInput = document.getElementById("arrayIndex");
 
-.container { max-width: 1120px; margin: 0 auto; padding: 0 24px 70px; }
-.intro { padding: 65px 0 42px; text-align: center; }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 99px; background: #eeebff; color: #6d5acd; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; }
-.eyebrow-dot { background: #8874ed; }
-.intro h1 { margin: 19px 0 12px; font-size: clamp(32px, 5vw, 48px); line-height: 1.15; letter-spacing: -2px; }
-.intro h1 span { color: var(--purple); }
-.intro p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    if (valueInput.value === "") {
+        showMessage("arrayMessage", "Please enter a value.");
+        return;
+    }
 
-.workspace { background: #fff; border: 1px solid #ededf5; border-radius: 20px; padding: 30px; box-shadow: 0 14px 50px rgba(42, 37, 90, .055); }
-.workspace-heading, .panel-heading, .visual-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
-.section-kicker { color: #9a9db1; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; }
-.workspace-heading h2 { margin: 6px 0 0; font-size: 20px; letter-spacing: -.6px; }
-.workspace-hint { color: #aaaec0; font-size: 12px; }
-.workspace-hint span { color: var(--purple); font-size: 16px; margin-left: 5px; }
-.tabs { display: flex; gap: 7px; margin: 24px 0 28px; padding: 6px; background: #f7f7fb; border: 1px solid #f0f0f6; border-radius: 12px; }
-.tab { flex: 1; min-width: 0; padding: 12px 8px; border: 0; border-radius: 8px; background: transparent; color: #85899e; font-size: 13px; font-weight: 700; transition: background .2s, color .2s, box-shadow .2s; }
-.tab:hover { color: var(--purple); }
-.tab.active { background: #fff; color: var(--purple); box-shadow: 0 2px 8px rgba(42, 37, 90, .09); }
-.tab-icon { margin-right: 6px; font-size: 16px; }
-.panel { display: none; }
-.panel.active { display: block; }
-.panel-heading h2 { margin: 6px 0 0; font-size: 23px; letter-spacing: -.8px; }
-.concept-badge { padding: 7px 10px; border-radius: 6px; background: #f3f1ff; color: #7764d8; font-size: 10px; font-weight: 800; letter-spacing: .6px; white-space: nowrap; }
-.description { margin: 10px 0 24px; color: var(--muted); font-size: 13px; line-height: 1.7; }
-.controls { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; padding: 20px; background: #fafafe; border: 1px solid #f0f0f6; border-radius: 12px; }
-.controls label { display: flex; flex-direction: column; gap: 8px; min-width: 130px; flex: 1; }
-.controls label > span { color: #777d95; font-size: 10px; font-weight: 800; letter-spacing: .8px; }
-.controls label small { color: #b0b3c2; font-size: 10px; font-weight: 500; letter-spacing: 0; text-transform: none; }
-.controls input { width: 100%; height: 43px; padding: 0 12px; border: 1px solid #e6e6f0; border-radius: 8px; background: #fff; color: var(--ink); font-size: 13px; }
-.controls input::placeholder { color: #b6bacb; }
-.control-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.control-actions button { min-height: 43px; padding: 0 17px; border: 1px solid var(--purple); border-radius: 8px; background: var(--purple); color: #fff; font-size: 12px; font-weight: 700; transition: background .2s, border-color .2s, transform .2s; }
-.control-actions button:hover { background: var(--purple-dark); border-color: var(--purple-dark); }
-.control-actions button:active { transform: translateY(1px); }
-.control-actions button span { margin-left: 5px; }
-.control-actions .button-secondary { background: #fff; border-color: #e4e4ee; color: #555b74; }
-.control-actions .button-secondary:hover { background: #f2efff; border-color: #d6cffb; color: var(--purple-dark); }
-.sort-label { flex: 2 !important; }
-.visual-heading { margin: 26px 2px 10px; color: #a1a4b6; font-size: 10px; font-weight: 800; letter-spacing: 1px; }
-.visual-area { min-height: 176px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 24px; background: #fafafe; border: 1px dashed #e5e3f1; border-radius: 12px; }
-.array-item { text-align: center; min-width: 0; }
-.array-box, .queue-item { min-width: 58px; min-height: 58px; padding: 10px; display: flex; align-items: center; justify-content: center; border: 1px solid #d9d1fa; border-radius: 10px; background: #ede9ff; color: #5c49bd; font-size: 15px; font-weight: 800; overflow-wrap: anywhere; }
-.index { margin-top: 8px; color: #a3a6b9; font-size: 10px; font-weight: 600; }
-.stack-box { width: 170px; min-height: 200px; display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-start; gap: 6px; padding: 8px; border: 2px solid #c7bdf3; border-top: 0; border-radius: 0 0 10px 10px; }
-.stack-item { width: 100%; padding: 10px; border-radius: 7px; background: #e9e4ff; color: #5c49bd; text-align: center; font-weight: 800; overflow-wrap: anywhere; }
-.queue-item { background: #e9e4ff; }
-.message { display: flex; align-items: center; gap: 9px; min-height: 20px; margin: 16px 2px 0; color: #858aa0; font-size: 12px; line-height: 1.5; }
-.message::before { content: ''; flex: 0 0 7px; height: 7px; border-radius: 50%; background: #76cba8; box-shadow: 0 0 0 3px #e7f7ef; }
-.bars { align-items: flex-end; flex-wrap: nowrap; min-height: 230px; overflow-x: auto; justify-content: safe center; }
-.bar { flex: 0 0 45px; display: flex; justify-content: center; align-items: flex-start; padding: 4px 2px 0; border-radius: 7px 7px 2px 2px; background: #9381ec; color: #fff; font-size: 11px; font-weight: 700; overflow: hidden; overflow-wrap: anywhere; transition: height .3s, background .2s; }
-.bar.compare { background: #efa954; }
-.bar.sorted { background: #55bd95; }
-.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 10px; font-weight: 600; letter-spacing: 0; }
-.legend span { display: inline-flex; align-items: center; gap: 5px; }
-.legend i { width: 7px; height: 7px; border-radius: 50%; }
-.legend-compare { background: #efa954; }
-.legend-sorted { background: #55bd95; }
+    const value = Number(valueInput.value);
+    const index = indexInput.value === ""
+        ? array.length
+        : Number(indexInput.value);
 
-.info { display: flex; align-items: flex-start; gap: 16px; margin-top: 22px; padding: 23px 25px; border: 1px solid #e8e4fa; border-radius: 15px; background: #f1effd; }
-.info-icon { flex: 0 0 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: #e2dcfc; color: var(--purple); font-size: 18px; }
-.info .section-kicker { color: #998dd2; }
-.info h3 { margin: 5px 0 5px; font-size: 15px; letter-spacing: -.2px; }
-.info p { max-width: 750px; margin: 0; color: #85869e; font-size: 12px; line-height: 1.7; }
-footer { max-width: 1120px; margin: 0 auto; padding: 0 24px 30px; display: flex; justify-content: space-between; gap: 15px; color: #aaaec0; font-size: 11px; }
-footer > span:first-child { color: #777c92; font-weight: 800; }
-footer > span:last-child span { color: #a99ae9; }
+    if (!Number.isFinite(value)) {
+        showMessage("arrayMessage", "Enter a valid number.");
+        return;
+    }
 
-@media (max-width: 650px) {
-    .header-inner { min-height: 62px; padding: 0 18px; }
-    .header-badge { font-size: 9px; letter-spacing: .5px; }
-    .container { padding: 0 14px 45px; }
-    .intro { padding: 46px 5px 32px; }
-    .intro h1 { letter-spacing: -1.3px; }
-    .workspace { padding: 20px 16px; border-radius: 16px; }
-    .workspace-hint { display: none; }
-    .tabs { gap: 3px; }
-    .tab { font-size: 11px; padding: 11px 3px; }
-    .tab-icon { display: block; margin: 0 0 3px; }
-    .panel-heading { align-items: flex-start; }
-    .panel-heading h2 { font-size: 20px; }
-    .concept-badge { font-size: 8px; white-space: normal; text-align: center; }
-    .controls { padding: 14px; }
-    .controls label { flex-basis: 40%; }
-    .control-actions { width: 100%; }
-    .control-actions button { flex: 1; padding: 0 8px; }
-    .visual-area { padding: 18px 12px; }
-    .info { padding: 19px; }
+    if (!Number.isInteger(index) || index < 0 || index > array.length) {
+        showMessage("arrayMessage", "Invalid index.");
+        return;
+    }
+
+    if (array.length >= 15) {
+        showMessage("arrayMessage", "Maximum 15 elements allowed.");
+        return;
+    }
+
+    array.splice(index, 0, value);
+
+    displayArray();
+    showMessage("arrayMessage",
+        value + " inserted at index " + index + ".");
+
+    valueInput.value = "";
+    indexInput.value = "";
 }
+
+function deleteArray() {
+    const indexInput = document.getElementById("arrayIndex");
+
+    if (indexInput.value === "") {
+        showMessage("arrayMessage", "Enter the index to delete.");
+        return;
+    }
+
+    const index = Number(indexInput.value);
+
+    if (!Number.isInteger(index) || index < 0 || index >= array.length) {
+        showMessage("arrayMessage", "Invalid index.");
+        return;
+    }
+
+    const removed = array.splice(index, 1)[0];
+
+    displayArray();
+    showMessage("arrayMessage",
+        removed + " deleted from index " + index + ".");
+
+    indexInput.value = "";
+}
+
+function searchArray() {
+    const input = document.getElementById("arrayValue");
+
+    if (input.value === "") {
+        showMessage("arrayMessage", "Enter a value to search.");
+        return;
+    }
+
+    const value = Number(input.value);
+    const index = array.indexOf(value);
+
+    if (index !== -1) {
+        showMessage("arrayMessage",
+            value + " found at index " + index + ".");
+    } else {
+        showMessage("arrayMessage", value + " not found.");
+    }
+}
+
+function resetArray() {
+    array = [10, 20, 30, 40];
+
+    document.getElementById("arrayValue").value = "";
+    document.getElementById("arrayIndex").value = "";
+
+    displayArray();
+    showMessage("arrayMessage", "Array reset successfully.");
+}
+
+
+// 3. STACK VISUALIZER
+
+let stack = [10, 20];
+
+function displayStack() {
+    const display = document.getElementById("stackDisplay");
+    display.innerHTML = "";
+
+    stack.forEach(value => {
+        const item = document.createElement("div");
+        item.className = "stack-item";
+        item.textContent = value;
+        display.appendChild(item);
+    });
+}
+
+function pushStack() {
+    const input = document.getElementById("stackValue");
+
+    if (input.value === "") {
+        showMessage("stackMessage", "Enter a value to push.");
+        return;
+    }
+
+    const value = Number(input.value);
+
+    if (!Number.isFinite(value)) {
+        showMessage("stackMessage", "Enter a valid number.");
+        return;
+    }
+
+    if (stack.length >= 10) {
+        showMessage("stackMessage", "Stack is full.");
+        return;
+    }
+
+    stack.push(value);
+
+    displayStack();
+    showMessage("stackMessage", value + " pushed onto the stack.");
+
+    input.value = "";
+}
+
+function popStack() {
+    if (stack.length === 0) {
+        showMessage("stackMessage", "Stack is empty!");
+        return;
+    }
+
+    const removed = stack.pop();
+
+    displayStack();
+    showMessage("stackMessage", removed + " popped from the stack.");
+}
+
+function peekStack() {
+    if (stack.length === 0) {
+        showMessage("stackMessage", "Stack is empty!");
+        return;
+    }
+
+    showMessage("stackMessage",
+        "Top element is " + stack[stack.length - 1] + ".");
+}
+
+function resetStack() {
+    stack = [10, 20];
+
+    document.getElementById("stackValue").value = "";
+
+    displayStack();
+    showMessage("stackMessage", "Stack reset successfully.");
+}
+
+
+// 4. QUEUE VISUALIZER
+
+let queue = [10, 20, 30];
+
+function displayQueue() {
+    const display = document.getElementById("queueDisplay");
+    display.innerHTML = "";
+
+    if (queue.length === 0) {
+        display.textContent = "Your queue is empty.";
+        return;
+    }
+
+    queue.forEach(value => {
+        const item = document.createElement("div");
+        item.className = "queue-item";
+        item.textContent = value;
+        display.appendChild(item);
+    });
+}
+
+function enqueue() {
+    const input = document.getElementById("queueValue");
+
+    if (input.value === "") {
+        showMessage("queueMessage", "Enter a value to enqueue.");
+        return;
+    }
+
+    const value = Number(input.value);
+
+    if (!Number.isFinite(value)) {
+        showMessage("queueMessage", "Enter a valid number.");
+        return;
+    }
+
+    if (queue.length >= 10) {
+        showMessage("queueMessage", "Queue is full.");
+        return;
+    }
+
+    queue.push(value);
+
+    displayQueue();
+    showMessage("queueMessage", value + " added at the rear.");
+
+    input.value = "";
+}
+
+function dequeue() {
+    if (queue.length === 0) {
+        showMessage("queueMessage", "Queue is empty!");
+        return;
+    }
+
+    const removed = queue.shift();
+
+    displayQueue();
+    showMessage("queueMessage", removed + " removed from the front.");
+}
+
+function frontQueue() {
+    if (queue.length === 0) {
+        showMessage("queueMessage", "Queue is empty!");
+        return;
+    }
+
+    showMessage("queueMessage",
+        "Front element is " + queue[0] + ".");
+}
+
+function resetQueue() {
+    queue = [10, 20, 30];
+
+    document.getElementById("queueValue").value = "";
+
+    displayQueue();
+    showMessage("queueMessage", "Queue reset successfully.");
+}
+
+
+// 5. BUBBLE SORT VISUALIZER
+
+let sortArray = [40, 10, 30, 20];
+let isSorting = false;
+let sortRunId = 0;
+
+function displaySort(first = -1, second = -1, sortedFrom = Infinity) {
+    const display = document.getElementById("sortDisplay");
+    display.innerHTML = "";
+
+    const maxValue = Math.max(1, ...sortArray);
+    const minValue = Math.min(0, ...sortArray);
+
+    sortArray.forEach((value, index) => {
+        const bar = document.createElement("div");
+        bar.className = "bar";
+
+        const height = 35 + ((value - minValue) /
+            (maxValue - minValue || 1)) * 160;
+
+        bar.style.height = height + "px";
+        bar.textContent = value;
+
+        if (index === first || index === second) {
+            bar.classList.add("compare");
+        } else if (index >= sortedFrom) {
+            bar.classList.add("sorted");
+        }
+
+        display.appendChild(bar);
+    });
+}
+
+function createSortArray() {
+    if (isSorting) {
+        showMessage("sortMessage", "Wait for sorting to finish.");
+        return;
+    }
+
+    const input = document.getElementById("sortInput").value;
+
+    if (input.trim() === "") {
+        showMessage("sortMessage", "Please enter some numbers.");
+        return;
+    }
+
+    const parts = input.split(",").map(item => item.trim());
+
+    if (parts.some(item => item === "")) {
+        showMessage("sortMessage", "Separate numbers using commas.");
+        return;
+    }
+
+    const numbers = parts.map(Number);
+
+    if (numbers.some(value => !Number.isFinite(value))) {
+        showMessage("sortMessage", "Please enter valid numbers.");
+        return;
+    }
+
+    if (numbers.length < 2 || numbers.length > 15) {
+        showMessage("sortMessage", "Enter between 2 and 15 numbers.");
+        return;
+    }
+
+    sortArray = numbers;
+
+    displaySort();
+    showMessage("sortMessage", "New array created successfully.");
+}
+
+function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function startSort() {
+    if (isSorting) return;
+
+    if (sortArray.length < 2) {
+        showMessage("sortMessage", "Create an array first.");
+        return;
+    }
+
+    isSorting = true;
+
+    const currentRun = ++sortRunId;
+    document.getElementById("sortButton").disabled = true;
+
+    let comparisons = 0;
+    let swaps = 0;
+
+    for (let i = 0; i < sortArray.length - 1; i++) {
+        let swapped = false;
+
+        for (let j = 0; j < sortArray.length - i - 1; j++) {
+
+            if (currentRun !== sortRunId) return;
+
+            comparisons++;
+
+            displaySort(j, j + 1, sortArray.length - i);
+
+            showMessage("sortMessage",
+                "Comparing " + sortArray[j] +
+                " and " + sortArray[j + 1] + "...");
+
+            await wait(650);
+
+            if (currentRun !== sortRunId) return;
+
+            if (sortArray[j] > sortArray[j + 1]) {
+                const temp = sortArray[j];
+
+                sortArray[j] = sortArray[j + 1];
+                sortArray[j + 1] = temp;
+
+                swaps++;
+                swapped = true;
+
+                displaySort(j, j + 1, sortArray.length - i);
+
+                showMessage("sortMessage", "Swapping elements...");
+
+                await wait(650);
+            }
+        }
+
+        if (!swapped) break;
+    }
+
+    if (currentRun !== sortRunId) return;
+
+    displaySort(-1, -1, 0);
+
+    showMessage("sortMessage",
+        "Sorting complete! Comparisons: " + comparisons +
+        " | Swaps: " + swaps);
+
+    isSorting = false;
+    document.getElementById("sortButton").disabled = false;
+}
+
+function resetSort() {
+    sortRunId++;
+    isSorting = false;
+
+    sortArray = [40, 10, 30, 20];
+
+    document.getElementById("sortInput").value = "";
+    document.getElementById("sortButton").disabled = false;
+
+    displaySort();
+    showMessage("sortMessage", "Array reset successfully.");
+}
+
+
+// 6. COMMON MESSAGE FUNCTION
+
+function showMessage(elementId, message) {
+    document.getElementById(elementId).textContent = message;
+}
+
+
+// 7. INITIALIZE ALL VISUALIZERS
+
+displayArray();
+displayStack();
+displayQueue();
+displaySort();
